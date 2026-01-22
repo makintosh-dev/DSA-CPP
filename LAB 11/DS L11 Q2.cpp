@@ -1,0 +1,103 @@
+#include <iostream>
+using namespace std;
+
+class MaxHeap {
+private:
+    int* heap;
+    int capacity;
+    int currentSize;
+
+    void swap(int& x, int& y) {
+        int temp = x;
+        x = y;
+        y = temp;
+    }
+
+    void heapify(int i) {
+        int largest = i;
+        int left = 2 * i + 1; 
+        int right = 2 * i + 2;
+
+        if (left < currentSize && heap[left] > heap[largest])
+            largest = left;
+
+        if (right < currentSize && heap[right] > heap[largest])
+            largest = right;
+
+        if (largest != i) {
+            swap(heap[i], heap[largest]);
+            heapify(largest);
+        }
+    }
+
+public:
+   
+    MaxHeap(int size) {
+        capacity = size;
+        heap = new int[capacity];
+        currentSize = 0;
+    }
+
+
+    int deleteroot(){
+        if (currentSize <= 0) {
+            cout << "Heap is empty!" << endl;
+            return -1;
+        }
+
+        int root = heap[0];
+        heap[0] = heap[currentSize - 1];
+        currentSize--;
+
+        heapify(0);
+
+        return root;
+    }
+
+
+    void buildHeap(int arr[], int n) {
+        if (n > capacity) {
+            cout << "Array size greater than heap size" << endl;
+            return;
+        }
+
+        for (int i = 0; i < n; i++) {
+            heap[i] = arr[i];
+        }
+        currentSize = n;
+        for (int i = (currentSize / 2) - 1; i >= 0; i--) {
+            heapify(i);
+        }
+    }
+
+   
+    void printHeap(){
+        for (int i=0; i<currentSize; i++) {
+            cout<<heap[i]<< " ";
+        }
+        cout << endl;
+    }
+
+    ~MaxHeap(){
+    delete[] heap;
+	}
+};
+
+int main(){
+
+    cout<<"\n\t MASHAAL KHAN (24P-3112)";
+
+    MaxHeap heap(8);
+
+    int arr[]={2,4,3,8,1,6,3,5};
+    heap.buildHeap(arr,8);
+    cout<<"\n\t Initial Heap: ";
+    heap.printHeap();
+
+    heap.deleteroot();
+    cout<<"\n\t Updated Heap: ";
+    heap.printHeap();
+
+
+    return 0;
+}
